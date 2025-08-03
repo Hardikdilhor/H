@@ -1,0 +1,140 @@
+index.html <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Medical Book Store</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 40px; }
+    h1 { color: #2c3e50; }
+    a.button {
+      display: inline-block;
+      margin: 15px;
+      padding: 15px 25px;
+      background-color: #3498db;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to MBBS Book Store</h1>
+  <p>Select from the best books for Anatomy, Physiology, and Biochemistry.</p>
+  <a href="books.html" class="button">Browse Books</a>
+  <a href="order.html" class="button">Order Now</a>
+  <p>📞 For inquiries: <strong>9855489820</strong></p>
+</body>
+</html>
+
+books.html<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Books - MBBS Store</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    h2 { color: #2c3e50; }
+    .subject { margin-bottom: 40px; }
+    ul { list-style-type: none; padding: 0; }
+    li { margin: 8px 0; }
+    a { color: #3498db; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>Available Books</h1>
+
+  <div class="subject">
+    <h2>Anatomy</h2>
+    <ul>
+      <li>Book 1 – ₹</li>
+      <li>Book 2 – ₹</li>
+      <li>Book 3 – ₹</li>
+      <li>Book 4 – ₹</li>
+      <li>Book 5 – ₹</li>
+      <li>Book 6 – ₹</li>
+    </ul>
+  </div>
+
+  <div class="subject">
+    <h2>Physiology</h2>
+    <ul>
+      <li>Book 1 – ₹</li>
+      <li>Book 2 – ₹</li>
+      <li>Book 3 – ₹</li>
+      <li>Book 4 – ₹</li>
+      <li>Book 5 – ₹</li>
+      <li>Book 6 – ₹</li>
+    </ul>
+  </div>
+
+  <div class="subject">
+    <h2>Biochemistry</h2>
+    <ul>
+      <li>Book 1 – ₹</li>
+      <li>Book 2 – ₹</li>
+      <li>Book 3 – ₹</li>
+      <li>Book 4 – ₹</li>
+      <li>Book 5 – ₹</li>
+      <li>Book 6 – ₹</li>
+    </ul>
+  </div>
+
+  <a href="order.html">➡️ Order Now</a>
+</body>
+</html>
+
+order.html<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order - MBBS Store</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    label { display: block; margin-top: 10px; }
+    input, textarea, select {
+      width: 100%; padding: 8px; margin-top: 5px;
+    }
+    button {
+      margin-top: 20px; padding: 12px; background-color: #27ae60;
+      color: white; border: none; border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Place Your Order</h1>
+  <form id="orderForm">
+    <label>Your Name</label>
+    <input type="text" id="name" required />
+
+    <label>Phone Number</label>
+    <input type="text" id="phone" required />
+
+    <label>Year (1st year, etc.)</label>
+    <input type="text" id="year" required />
+
+    <label>Selected Books (write names)</label>
+    <textarea id="books" rows="4" required></textarea>
+
+    <button type="submit">Send via WhatsApp</button>
+  </form>
+
+  <p>📞 For inquiries: <strong>9855489820</strong></p>
+
+  <script>
+    document.getElementById("orderForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const phone = document.getElementById("phone").value;
+      const year = document.getElementById("year").value;
+      const books = document.getElementById("books").value;
+
+      const message = `New Book Order:%0AName: ${name}%0APhone: ${phone}%0AYear: ${year}%0ABooks: ${books}`;
+      const whatsappURL = `https://wa.me/919855489820?text=${message}`;
+      window.open(whatsappURL, '_blank');
+    });
+  </script>
+</body>
+</html>
